@@ -1,0 +1,630 @@
+
+<section class="page-heading">
+
+    <div>
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            REKAYASA / OPTIMASI PRODUKSI
+        </div>
+
+        <h1>Simulasi Keseimbangan Lini</h1>
+
+        <p>
+            Hitung bobot posisi dan distribusikan elemen
+            pekerjaan ke dalam stasiun kerja.
+        </p>
+    </div>
+
+    <a href="/tasks" class="button-secondary">
+        Kelola Pekerjaan →
+    </a>
+
+</section>
+
+
+<!-- =================================
+     INPUT DAN INFORMASI SIMULASI
+================================== -->
+
+<div class="simulation-layout">
+
+    <section class="simulation-panel">
+
+        <div class="simulation-panel-heading">
+
+            <span class="section-eyebrow">
+                PARAMETER SIMULASI
+            </span>
+
+            <h2>Pengaturan Produksi</h2>
+
+            <p>
+                Tentukan waktu siklus sebelum menjalankan perhitungan.
+            </p>
+
+        </div>
+
+
+        <% if (error) { %>
+
+            <div class="error-message">
+                <strong>Terjadi Kesalahan Perhitungan</strong>
+                <p><%= error %></p>
+            </div>
+
+        <% } %>
+
+
+        <% if (tasks.length === 0) { %>
+
+            <!-- KONDISI DATA KOSONG -->
+
+            <div class="empty-state">
+
+                <div class="empty-icon">▤</div>
+
+                <h3>Belum Ada Elemen Pekerjaan</h3>
+
+                <p>
+                    Tambahkan elemen pekerjaan terlebih dahulu
+                    sebelum menjalankan simulasi RPW.
+                </p>
+
+                <a href="/tasks/new" class="button-primary">
+                    + Tambah Pekerjaan
+                </a>
+
+            </div>
+
+        <% } else { %>
+
+            <!-- FORM PERHITUNGAN -->
+
+            <form action="/simulation/calculate" method="POST">
+
+                <div class="form-group">
+
+                    <label for="cycleTime">
+                        Waktu Siklus (detik)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="cycleTime"
+                        name="cycleTime"
+                        min="0.01"
+                        step="any"
+                        value="<%= cycleTime %>"
+                        required
+                    >
+
+                    <small>
+                        Waktu maksimum yang tersedia
+                        untuk setiap stasiun kerja.
+                    </small>
+
+                </div>
+
+
+                <div class="simulation-data-info">
+
+                    <div>
+
+                        <span>SKENARIO PRODUKSI</span>
+
+                        <strong>
+                            <%= productionCase.title %>
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>JUMLAH PEKERJAAN</span>
+
+                        <strong>
+                            <%= tasks.length %> Elemen
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="button-primary">
+                    Hitung RPW →
+                </button>
+
+            </form>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- INFORMASI ALGORITMA -->
+
+    <aside class="simulation-info">
+
+        <span class="section-eyebrow">
+            INFORMASI ALGORITMA
+        </span>
+
+        <h3>Ranked Positional Weight</h3>
+
+        <p>
+            RPW merupakan metode keseimbangan lini yang
+            menentukan prioritas elemen pekerjaan berdasarkan
+            waktu pengerjaan dan waktu seluruh pekerjaan penerusnya.
+        </p>
+
+
+        <div class="formula-box">
+
+            <span>BOBOT POSISI</span>
+
+            <strong>PW = tᵢ + Σtⱼ</strong>
+
+            <small>
+                Waktu pekerjaan itu sendiri ditambah
+                waktu seluruh pekerjaan penerus yang unik.
+            </small>
+
+        </div>
+
+
+        <div class="formula-box">
+
+            <span>EFISIENSI LINI</span>
+
+            <strong>E = Σt / (N × C) × 100%</strong>
+
+            <small>
+                Total waktu pekerjaan dibagi total waktu
+                tersedia pada seluruh stasiun kerja.
+            </small>
+
+        </div>
+
+    </aside>
+
+</div>
+
+
+
+<!-- =================================
+     DAFTAR PEKERJAAN
+================================== -->
+
+<section class="table-panel simulation-task-panel">
+
+    <div class="table-heading">
+
+        <div>
+
+            <h2>Daftar Elemen Pekerjaan</h2>
+
+            <p>
+                Data pekerjaan yang digunakan
+                dalam perhitungan RPW.
+            </p>
+
+        </div>
+
+        <span class="table-count">
+            <%= tasks.length %> PEKERJAAN
+        </span>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="task-table">
+
+            <thead>
+
+                <tr>
+                    <th>KODE</th>
+                    <th>ELEMEN PEKERJAAN</th>
+                    <th>DURASI</th>
+                    <th>PENDAHULU</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <% if (tasks.length === 0) { %>
+
+                    <tr>
+                        <td colspan="4">
+                            Belum ada data pekerjaan.
+                        </td>
+                    </tr>
+
+                <% } else { %>
+
+                    <% tasks.forEach(task => { %>
+
+                        <tr>
+
+                            <td>
+                                <%= task.code %>
+                            </td>
+
+                            <td>
+                                <%= task.name %>
+                            </td>
+
+                            <td>
+                                <%= task.duration %> detik
+                            </td>
+
+                            <td>
+                                <%= task.predecessors || "-" %>
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                <% } %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<!-- =================================
+     HASIL PERHITUNGAN
+================================== -->
+
+<% if (result) { %>
+
+    <section class="result-section">
+
+        <div class="result-heading">
+
+            <div>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    PERHITUNGAN SELESAI
+                </div>
+
+                <h2>Hasil Simulasi</h2>
+
+                <p>
+                    Hasil pembagian lini produksi
+                    berdasarkan metode RPW.
+                </p>
+
+            </div>
+
+            <span class="result-status">
+                SELESAI DIHITUNG
+            </span>
+
+        </div>
+
+
+        <!-- RINGKASAN PERFORMA -->
+
+        <div class="result-metrics">
+
+            <div class="result-metric primary-metric">
+
+                <span>EFISIENSI LINI</span>
+
+                <strong>
+                    <%= result.metrics.efficiency.toFixed(2) %>%
+                </strong>
+
+            </div>
+
+
+            <div class="result-metric">
+
+                <span>JUMLAH STASIUN KERJA</span>
+
+                <strong>
+                    <%= result.metrics.totalStations %>
+                </strong>
+
+            </div>
+
+
+            <div class="result-metric">
+
+                <span>TOTAL WAKTU MENGANGGUR</span>
+
+                <strong>
+                    <%= result.metrics.idleTime.toFixed(2) %>
+                    <small>detik</small>
+                </strong>
+
+            </div>
+
+
+            <div class="result-metric">
+
+                <span>KETIDAKSEIMBANGAN LINI</span>
+
+                <strong>
+                    <%= result.metrics.balanceDelay.toFixed(2) %>%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PERINGKAT RPW -->
+
+        <section class="table-panel result-table-panel">
+
+            <div class="table-heading">
+
+                <div>
+
+                    <h2>Peringkat Bobot Posisi (RPW)</h2>
+
+                    <p>
+                        Urutan elemen pekerjaan dari
+                        bobot posisi terbesar hingga terkecil.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="task-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>PERINGKAT</th>
+                            <th>KODE</th>
+                            <th>ELEMEN PEKERJAAN</th>
+                            <th>DURASI</th>
+                            <th>BOBOT POSISI</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <% result.rankings.forEach((task, index) => { %>
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        #<%= index + 1 %>
+                                    </strong>
+                                </td>
+
+
+                                <td>
+
+                                    <span class="task-code">
+                                        <%= task.code %>
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <strong>
+                                        <%= task.name %>
+                                    </strong>
+
+                                    <small class="task-subtitle">
+                                        <%= task.typeLabel %>
+                                    </small>
+
+                                </td>
+
+
+                                <td>
+                                    <%= task.duration %> detik
+                                </td>
+
+
+                                <td>
+
+                                    <strong class="rpw-value">
+                                        <%= task.positionalWeight %>
+                                    </strong>
+
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PEMBAGIAN STASIUN KERJA -->
+
+        <section class="workstation-section">
+
+            <div class="table-heading">
+
+                <div>
+
+                    <h2>Pembagian Stasiun Kerja</h2>
+
+                    <p>
+                        Distribusi pekerjaan berdasarkan
+                        prioritas RPW dan batas waktu siklus.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="workstation-grid">
+
+                <% result.stations.forEach(station => { %>
+
+                    <article class="workstation-card">
+
+
+                        <!-- HEADER STASIUN -->
+
+                        <div class="workstation-header">
+
+                            <span>
+                                STASIUN KERJA
+                                <%= String(station.number).padStart(2, "0") %>
+                            </span>
+
+                            <strong>
+                                <%= station.totalTime %> detik
+                            </strong>
+
+                        </div>
+
+
+                        <!-- DAFTAR PEKERJAAN -->
+
+                        <div class="workstation-tasks">
+
+                            <% station.tasks.forEach(task => { %>
+
+                                <div class="allocated-task">
+
+                                    <span class="task-code">
+                                        <%= task.code %>
+                                    </span>
+
+                                    <div>
+
+                                        <strong>
+                                            <%= task.name %>
+                                        </strong>
+
+                                        <small>
+                                            <%= task.duration %> detik
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+
+                        <!-- WAKTU MENGANGGUR -->
+
+                        <div class="workstation-footer">
+
+                            <span>WAKTU MENGANGGUR</span>
+
+                            <strong>
+                                <%= station.getIdleTime().toFixed(2) %> detik
+                            </strong>
+
+                        </div>
+
+
+                        <!-- INDIKATOR PENGGUNAAN -->
+
+                        <div class="utilization-bar">
+
+                            <div
+                                class="utilization-fill"
+                                data-utilization="<%= station.getUtilization().toFixed(2) %>"
+                            ></div>
+
+                        </div>
+
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- RINGKASAN AKHIR -->
+
+        <section class="final-summary">
+
+            <div>
+
+                <span>RINGKASAN PRODUKSI</span>
+
+                <h3>Performa Keseimbangan Lini</h3>
+
+                <p>
+                    Total waktu seluruh pekerjaan:
+
+                    <strong>
+                        <%= result.metrics.totalWorkTime %> detik
+                    </strong>
+                </p>
+
+
+                <p>
+                    Total waktu tersedia:
+
+                    <strong>
+                        <%= result.metrics.totalAvailableTime %> detik
+                    </strong>
+                </p>
+
+
+                <p>
+                    Total waktu menganggur:
+
+                    <strong>
+                        <%= result.metrics.idleTime.toFixed(2) %> detik
+                    </strong>
+                </p>
+
+            </div>
+
+
+            <a href="/tasks" class="button-secondary">
+                Ubah Elemen Pekerjaan →
+            </a>
+
+        </section>
+
+    </section>
+
+<% } %>
+
+
+<!-- JAVASCRIPT INDIKATOR -->
+
+<script src="/js/simulation.js" defer></script>

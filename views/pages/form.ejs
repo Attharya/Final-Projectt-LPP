@@ -1,0 +1,269 @@
+
+<section class="page-heading">
+
+    <div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            RUANG KERJA / PENGELOLAAN PEKERJAAN
+        </div>
+
+        <h1>
+            <%= task ? "Ubah Elemen Pekerjaan" : "Tambah Elemen Pekerjaan" %>
+        </h1>
+
+        <p>
+            Lengkapi informasi aktivitas dan kebutuhan
+            waktu pengerjaan.
+        </p>
+
+    </div>
+
+    <a href="/tasks" class="button-secondary">
+        ← Kembali ke Daftar
+    </a>
+
+</section>
+
+
+<div class="form-layout">
+
+
+    <!-- FORM UTAMA -->
+    <section class="form-panel">
+
+        <div class="form-panel-heading">
+
+            <div>
+
+                <span class="form-step">
+                    PENGATURAN ELEMEN PEKERJAAN
+                </span>
+
+                <h2>
+                    <%= task ? "Ubah Informasi Pekerjaan" : "Informasi Pekerjaan" %>
+                </h2>
+
+                <p>
+                    Lengkapi seluruh data yang diperlukan.
+                </p>
+
+            </div>
+
+            <div class="form-panel-icon">✎</div>
+
+        </div>
+
+
+        <% if (error) { %>
+
+            <div class="error-message">
+
+                <strong>Terjadi Kesalahan</strong>
+
+                <p><%= error %></p>
+
+            </div>
+
+        <% } %>
+
+
+        <form
+            action="<%= task ? '/tasks/' + task.id + '/update' : '/tasks' %>"
+            method="POST"
+        >
+
+
+            <div class="form-group">
+
+                <label for="code">
+                    Kode Pekerjaan <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="code"
+                    name="code"
+                    placeholder="Contoh: A"
+                    value="<%= task ? task.code : '' %>"
+                    maxlength="10"
+                    required
+                >
+
+                <small>
+                    Gunakan kode unik untuk setiap elemen pekerjaan.
+                </small>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="name">
+                    Nama Elemen Pekerjaan <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Contoh: Memotong bahan baku"
+                    value="<%= task ? task.name : '' %>"
+                    required
+                >
+
+                <small>
+                    Tuliskan aktivitas yang dilakukan dalam proses perakitan.
+                </small>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="duration">
+                    Waktu Pengerjaan (detik) <span>*</span>
+                </label>
+
+                <input
+                    type="number"
+                    id="duration"
+                    name="duration"
+                    min="0.01"
+                    step="any"
+                    placeholder="Contoh: 15"
+                    value="<%= task ? task.duration : '' %>"
+                    required
+                >
+
+                <small>
+                    Masukkan waktu yang diperlukan untuk menyelesaikan pekerjaan.
+                </small>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="predecessors">
+                    Pekerjaan Pendahulu
+                </label>
+
+                <input
+                    type="text"
+                    id="predecessors"
+                    name="predecessors"
+                    placeholder="Contoh: A,B atau -"
+                    value="<%= task ? task.predecessors : '-' %>"
+                >
+
+                <small>
+                    Masukkan kode pekerjaan yang harus diselesaikan
+                    terlebih dahulu. Gunakan koma untuk memisahkan
+                    beberapa pekerjaan pendahulu. Isi tanda -
+                    jika tidak memiliki pekerjaan pendahulu.
+                </small>
+
+            </div>
+
+
+            <div class="form-divider"></div>
+
+
+            <div class="form-actions">
+
+                <a href="/tasks" class="button-secondary">
+                    Batal
+                </a>
+
+                <button type="submit" class="button-primary">
+
+                    <%= task ? "Simpan Perubahan" : "Tambah Pekerjaan" %>
+
+                    <span>→</span>
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+
+    <!-- PANEL PANDUAN -->
+    <aside class="form-info">
+
+        <div class="form-info-icon">✦</div>
+
+        <span class="section-eyebrow">PANDUAN SINGKAT</span>
+
+        <h3>Mengenal Elemen Pekerjaan</h3>
+
+        <p>
+            Setiap elemen pekerjaan mewakili satu aktivitas
+            dalam proses lini perakitan.
+        </p>
+
+
+        <div class="guide-item">
+
+            <strong>01. Kode Pekerjaan</strong>
+
+            <p>
+                Berikan kode unik untuk memudahkan
+                identifikasi setiap aktivitas.
+            </p>
+
+        </div>
+
+
+        <div class="guide-item">
+
+            <strong>02. Waktu Pengerjaan</strong>
+
+            <p>
+                Masukkan waktu yang dibutuhkan
+                untuk menyelesaikan aktivitas.
+            </p>
+
+        </div>
+
+
+        <div class="guide-item">
+
+            <strong>03. Pekerjaan Pendahulu</strong>
+
+            <p>
+                Tentukan aktivitas yang harus
+                diselesaikan sebelum pekerjaan ini dimulai.
+            </p>
+
+        </div>
+
+
+        <div class="example-box">
+
+            <span>CONTOH HUBUNGAN PEKERJAAN</span>
+
+            <div class="example-flow">
+
+                <span>A</span>
+                <b>→</b>
+                <span>B</span>
+                <b>→</b>
+                <span>C</span>
+
+            </div>
+
+            <small>
+                Pekerjaan A harus selesai sebelum B dimulai,
+                dan B harus selesai sebelum C dimulai.
+            </small>
+
+        </div>
+
+    </aside>
+
+</div>

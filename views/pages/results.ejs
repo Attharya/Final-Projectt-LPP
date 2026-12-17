@@ -1,0 +1,238 @@
+
+<section class="page-heading">
+
+    <div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            RUANG KERJA / PENGELOLAAN PEKERJAAN
+        </div>
+
+        <h1>Elemen Pekerjaan</h1>
+
+        <p>
+            Kelola seluruh aktivitas dan waktu pengerjaan
+            pada lini perakitan.
+        </p>
+
+    </div>
+
+    <a href="/tasks/new" class="button-primary">
+        + Tambah Pekerjaan
+    </a>
+
+</section>
+
+
+<!-- RINGKASAN DATA -->
+<section class="summary-grid">
+
+    <div class="summary-card">
+
+        <div class="summary-icon">▤</div>
+
+        <div>
+            <span>TOTAL ELEMEN PEKERJAAN</span>
+
+            <h2><%= tasks.length %></h2>
+
+            <small>Jumlah pekerjaan terdaftar</small>
+        </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <div class="summary-icon">◷</div>
+
+        <div>
+            <span>WAKTU SIKLUS</span>
+
+            <h2>
+                <%= Number(productionCase.cycleTime).toLocaleString("id-ID") %>
+                <small class="unit">detik</small>
+            </h2>
+
+            <small>Target waktu produksi</small>
+        </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <div class="summary-icon">⚙</div>
+
+        <div>
+            <span>SKENARIO PRODUKSI</span>
+
+            <h2 class="case-title">
+                <%= productionCase.title %>
+            </h2>
+
+            <small>Skenario simulasi saat ini</small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TABEL PEKERJAAN -->
+<section class="table-panel">
+
+    <div class="table-heading">
+
+        <div>
+            <h2>Daftar Elemen Pekerjaan</h2>
+
+            <p>
+                Seluruh data aktivitas yang terdaftar
+                dalam lini perakitan.
+            </p>
+        </div>
+
+        <span class="table-count">
+            <%= tasks.length %> DATA
+        </span>
+
+    </div>
+
+
+    <% if (tasks.length === 0) { %>
+
+        <div class="empty-state">
+
+            <div class="empty-icon">▤</div>
+
+            <h3>Belum Ada Elemen Pekerjaan</h3>
+
+            <p>
+                Mulai dengan menambahkan aktivitas pertama
+                ke dalam lini perakitan.
+            </p>
+
+            <a href="/tasks/new" class="button-primary">
+                + Tambah Pekerjaan Pertama
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="table-responsive">
+
+            <table class="task-table">
+
+                <thead>
+
+                    <tr>
+                        <th>KODE</th>
+                        <th>ELEMEN PEKERJAAN</th>
+                        <th>WAKTU PENGERJAAN</th>
+                        <th>PENDAHULU</th>
+                        <th>AKSI</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <% tasks.forEach(task => { %>
+
+                        <tr>
+
+                            <td>
+                                <span class="task-code">
+                                    <%= task.code %>
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong class="task-name">
+                                    <%= task.name %>
+                                </strong>
+
+                                <small class="task-subtitle">
+                                    Aktivitas perakitan
+                                </small>
+                            </td>
+
+                            <td>
+                                <span class="duration-badge">
+                                    <%= Number(task.duration).toLocaleString("id-ID") %>
+                                    detik
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="dependency-badge">
+                                    <%= task.predecessors || "-" %>
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <div class="action-group">
+
+                                    <a
+                                        href="/tasks/<%= task.id %>/edit"
+                                        class="action-edit"
+                                    >
+                                        Ubah
+                                    </a>
+
+                                    <form
+                                        action="/tasks/<%= task.id %>/delete"
+                                        method="POST"
+                                        onsubmit="return confirm('Yakin ingin menghapus pekerjaan ini?')"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="action-delete"
+                                        >
+                                            Hapus
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+
+<section class="info-banner">
+
+    <div class="info-icon">i</div>
+
+    <div>
+        <strong>Hubungan pekerjaan pendahulu sangat penting.</strong>
+
+        <p>
+            Pastikan setiap kode pekerjaan pendahulu
+            mengacu pada elemen pekerjaan yang benar.
+        </p>
+    </div>
+
+</section>
+
+
+<a href="/" class="back-link">← Kembali ke Beranda</a>
