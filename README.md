@@ -146,15 +146,6 @@ Aplikasi tidak menyediakan elemen pekerjaan bawaan. Pengguna harus memasukkan el
 8. Amati peringkat RPW, pembagian stasiun kerja, dan hasil efisiensi lini.
 
 ## 9. Dokumentasi
-
-Dokumentasi teknis tersedia di dalam folder docs, meliputi:
-
-- ERD (Entity Relationship Diagram).
-- Class Diagram.
-- Penjelasan struktur sistem.
-
-## 10. Catatan Pengembangan
-
-Algoritma RPW pada aplikasi menggunakan pendekatan heuristik berdasarkan bobot posisi, hubungan precedence, dan batas Cycle Time.
-
-Hasil pembagian stasiun kerja mengikuti aturan prioritas yang diterapkan dan tidak selalu menjamin jumlah stasiun kerja minimum secara global.
+Untuk dokumentasi teknis, tersedia pada folder docs, yang meliputi : 
+- [ERD (Entity Relationship Diagram)](docs/erd.md).
+- [Class Diagram](docs/class-diagram.md).
