@@ -4,15 +4,9 @@
 ### Game Simulasi Keseimbangan Lini Perakitan Berbasis Algoritma RPW
 
 ## 1. Deskripsi Proyek
-
-Line Balancing Tycoon merupakan aplikasi web simulasi yang dirancang untuk membantu pengguna memahami proses keseimbangan lini perakitan (Assembly Line Balancing).
-
-Aplikasi ini menggunakan metode Ranked Positional Weight (RPW) untuk menentukan prioritas elemen pekerjaan berdasarkan waktu pengerjaan dan hubungan antarpekerjaan.
-
-Pengguna dapat memasukkan elemen pekerjaan, menentukan waktu pengerjaan, mengatur hubungan pendahulu, serta menjalankan simulasi pembagian pekerjaan ke dalam beberapa stasiun kerja.
+Line Balancing Tycoon adalah simulator berbasis web untuk belajar menyusun lini perakitan secara interaktif. Di balik layar, aplikasi ini memakai metode Ranked Positional Weight (RPW) buat menghitung prioritas tiap tugas berdasarkan durasi dan urutannya. Kamu tinggal memasukkan daftar pekerjaan, waktu proses, serta aturan predecessor-nya, lalu lihat bagaimana beban kerja dibagi ke tiap stasiun.
 
 ## 2. Tujuan Aplikasi
-
 - Memahami konsep keseimbangan lini perakitan.
 - Menerapkan algoritma Ranked Positional Weight.
 - Menghitung efisiensi dan waktu menganggur lini produksi.
@@ -20,7 +14,6 @@ Pengguna dapat memasukkan elemen pekerjaan, menentukan waktu pengerjaan, mengatu
 - Mengimplementasikan asynchronous programming dan pengelolaan database.
 
 ## 3. Fitur Aplikasi
-
 ### A. Manajemen Elemen Pekerjaan
 - Menambahkan elemen pekerjaan.
 - Melihat daftar pekerjaan.
@@ -50,7 +43,6 @@ Pengguna dapat memasukkan elemen pekerjaan, menentukan waktu pengerjaan, mengatu
 - Menyimpan riwayat simulasi dalam format JSON Lines.
 
 ## 4. Teknologi yang Digunakan
-
 | Teknologi | Kegunaan |
 |---|---|
 | JavaScript | Bahasa pemrograman utama |
@@ -65,9 +57,7 @@ Pengguna dapat memasukkan elemen pekerjaan, menentukan waktu pengerjaan, mengatu
 ## 5. Penerapan Algoritma
 
 Aplikasi menggunakan metode Ranked Positional Weight (RPW).
-
 Rumus Positional Weight:
-
 PW(i) = t(i) + Σ t(j)
 
 Keterangan:
@@ -76,7 +66,6 @@ Keterangan:
 - t(j): Waktu seluruh pekerjaan penerus yang unik.
 
 Rumus efisiensi lini:
-
 E = [Σt / (N × C)] × 100%
 
 Keterangan:
@@ -86,7 +75,6 @@ Keterangan:
 - C: Cycle Time.
 
 ## 6. Struktur Project
-
 line-balancing-tycoon/
 - config/ : Konfigurasi database.
 - database/ : Penyimpanan database SQLite.
@@ -101,41 +89,29 @@ line-balancing-tycoon/
 - README.md : Dokumentasi project.
 
 ## 7. Instalasi dan Menjalankan Aplikasi
-
 ### Persyaratan
 - Node.js
 - npm
 - Visual Studio Code (disarankan)
 
 ### Langkah Instalasi
-
 1. Clone atau download repository project.
 2. Buka folder project menggunakan Visual Studio Code.
 3. Buka terminal.
 4. Install seluruh dependencies:
-
 npm install
 
 5. Jalankan aplikasi:
-
 npm run dev
 
 Pada Windows PowerShell, dapat menggunakan:
-
 npm.cmd install
-
 npm.cmd run dev
 
 6. Buka browser dan kunjungi:
-
 http://localhost:3000
 
-Database SQLite dan tabel akan dibuat secara otomatis ketika aplikasi pertama kali dijalankan.
-
-Aplikasi tidak menyediakan elemen pekerjaan bawaan. Pengguna harus memasukkan elemen pekerjaan sendiri.
-
 ## 8. Cara Menggunakan Aplikasi
-
 1. Buka halaman Beranda.
 2. Pilih menu Elemen Pekerjaan.
 3. Tambahkan elemen pekerjaan beserta durasi dan pendahulunya.
